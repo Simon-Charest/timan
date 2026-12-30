@@ -1,13 +1,39 @@
-# TI-Man
+# 🟡 TI-Man 👻
 
-TI-Man is an original maze-chase game for the TI-99/4A, with three versions:
-a turn-based program written in built-in TI BASIC, a real-time sprite version
-in TI Extended BASIC, and a real-time TMS9900 assembly redevelopment. Nine
-more versions run on a PC: C#, VB.NET, Visual Basic 6 and x86-64 assembly for
-Windows, VBScript as a Windows HTML Application, Python with Pygame, JavaScript
-for web browsers, Java, and PHP in a terminal.
+**One maze. Four ghosts. Twelve versions.**
+
+TI-Man is a free and open-source clone of the 1980 arcade classic Pac-Man. It
+started on a TI-99/4A home computer and was then vibe coded again and again, in
+one language after another, as a proof of concept: from turn-based TI BASIC to
+native Windows graphics in x86-64 assembly.
 
 ![TI-Man gameplay screenshot](img/ti-man.png)
+
+## Pick your version
+
+### 🕹️ On the TI-99/4A
+
+| Language | What you get | Source |
+| --- | --- | --- |
+| TI BASIC | Turn-based, with nothing but the built-in language | [TI-Man.bas](src/TI-Man.bas) |
+| TI Extended BASIC | Real-time, with sprites | [TI-Man.xb](src/TI-Man.xb) |
+| TMS9900 assembly | Real-time, with hardware sprites, joystick and sound | [TI-Man.a99](src/TI-Man.a99) |
+
+All three are built and started [the same way](#build-and-run).
+
+### 💻 On everything else
+
+| Language | Where it runs | Source |
+| --- | --- | --- |
+| [C#](#windows-c) | Windows | [TI-Man.cs](src/TI-Man.cs) |
+| [VB.NET](#windows-vbnet) | Windows | [TI-Man-VBNET.vb](src/TI-Man-VBNET.vb) |
+| [Visual Basic 6](#windows-visual-basic-6) | Windows | [TI-Man-VB6.frm](src/TI-Man-VB6.frm) |
+| [x86-64 assembly](#windows-x86-64-assembly) | Windows | [TI-Man.asm](src/TI-Man.asm) |
+| [VBScript](#windows-vbscript) | Windows, as an HTML Application | [TI-Man.hta](src/TI-Man.hta) |
+| [Python](#python-pygame) | Windows, macOS and Linux, with Pygame | [TI-Man.py](src/TI-Man.py) |
+| [JavaScript](#web-browser-javascript) | Any modern web browser | [TI-Man.html](src/TI-Man.html) |
+| [Java](#java) | Windows, macOS and Linux, in its own window | [TI-Man.java](src/TI-Man.java) |
+| [PHP](#php-terminal) | A terminal | [TI-Man.php](src/TI-Man.php) |
 
 ## Build and run
 
