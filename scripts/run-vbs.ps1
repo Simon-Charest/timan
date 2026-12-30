@@ -2,12 +2,12 @@
 param()
 
 # Runs the VBScript version, an HTML Application, with the mshta.exe host that
-# ships with Windows. Double-clicking src\TI-Man.hta does the same.
+# ships with Windows. Double-clicking src\timan.hta does the same.
 
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$page = Join-Path $projectRoot 'src\TI-Man.hta'
+$page = Join-Path $projectRoot 'src\timan.hta'
 $mshta = Join-Path $env:WINDIR 'System32\mshta.exe'
 
 if (-not (Test-Path -LiteralPath $mshta -PathType Leaf)) {

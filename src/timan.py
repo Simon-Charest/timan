@@ -4,7 +4,7 @@ A Pygame port of the TI-99/4A game. It uses the same 22-by-17 maze, ghost
 rules, 8x8 patterns, TMS9918A colours and TMS9919-style sound effects as the
 assembly version, and glides the player and ghosts between tiles.
 
-Run:  python src/TI-Man.py      (needs Pygame: python -m pip install pygame)
+Run:  python src/timan.py      (needs Pygame: python -m pip install pygame)
 Keys: W A S D or arrow keys move, N new game, Q or Esc quit.
 """
 

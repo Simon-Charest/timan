@@ -15,9 +15,9 @@ native Windows graphics in x86-64 assembly.
 
 | Language | What you get | Source |
 | --- | --- | --- |
-| TI BASIC | Turn-based, with nothing but the built-in language | [TI-Man.bas](src/TI-Man.bas) |
-| TI Extended BASIC | Real-time, with sprites | [TI-Man.xb](src/TI-Man.xb) |
-| TMS9900 assembly | Real-time, with hardware sprites, joystick and sound | [TI-Man.a99](src/TI-Man.a99) |
+| TI BASIC | Turn-based, with nothing but the built-in language | [timan.bas](src/timan.bas) |
+| TI Extended BASIC | Real-time, with sprites | [timan.xb](src/timan.xb) |
+| TMS9900 assembly | Real-time, with hardware sprites, joystick and sound | [timan.a99](src/timan.a99) |
 
 All three are built and started [the same way](#build-and-run).
 
@@ -25,23 +25,36 @@ All three are built and started [the same way](#build-and-run).
 
 | Language | Where it runs | Source |
 | --- | --- | --- |
-| [C#](#windows-c) | Windows | [TI-Man.cs](src/TI-Man.cs) |
-| [VB.NET](#windows-vbnet) | Windows | [TI-Man-VBNET.vb](src/TI-Man-VBNET.vb) |
-| [Visual Basic 6](#windows-visual-basic-6) | Windows | [TI-Man-VB6.frm](src/TI-Man-VB6.frm) |
-| [x86-64 assembly](#windows-x86-64-assembly) | Windows | [TI-Man.asm](src/TI-Man.asm) |
-| [VBScript](#windows-vbscript) | Windows, as an HTML Application | [TI-Man.hta](src/TI-Man.hta) |
-| [Python](#python-pygame) | Windows, macOS and Linux, with Pygame | [TI-Man.py](src/TI-Man.py) |
-| [JavaScript](#web-browser-javascript) | Any modern web browser | [TI-Man.html](src/TI-Man.html) |
-| [Java](#java) | Windows, macOS and Linux, in its own window | [TI-Man.java](src/TI-Man.java) |
-| [PHP](#php-terminal) | A terminal | [TI-Man.php](src/TI-Man.php) |
+| [C#](#windows-c) | Windows | [timan.cs](src/timan.cs) |
+| [VB.NET](#windows-vbnet) | Windows | [timan-vbnet.vb](src/timan-vbnet.vb) |
+| [Visual Basic 6](#windows-visual-basic-6) | Windows | [timan-vb6.frm](src/timan-vb6.frm) |
+| [x86-64 assembly](#windows-x86-64-assembly) | Windows | [timan.asm](src/timan.asm) |
+| [VBScript](#windows-vbscript) | Windows, as an HTML Application | [timan.hta](src/timan.hta) |
+| [Python](#python-pygame) | Windows, macOS and Linux, with Pygame | [timan.py](src/timan.py) |
+| [JavaScript](#web-browser-javascript) | Any modern web browser | [timan.html](src/timan.html) |
+| [Java](#java) | Windows, macOS and Linux, in its own window | [timan.java](src/timan.java) |
+| [PHP](#php-terminal) | A terminal | [timan.php](src/timan.php) |
 
 ## Build and run
 
-Run this from PowerShell in the project folder. It builds the three TI-99/4A versions,
-copies them to Classic99's DSK2 folder, and launches Classic99:
+Run the scripts from PowerShell in the project folder. The `build-*.ps1` scripts
+only build, and the `run-*.ps1` scripts only start what is already built. To
+build every version at once:
+
+```powershell
+.\scripts\build-all.ps1
+```
+
+It carries on if one version fails, for example because its compiler is not
+installed, and ends with a summary. The Python, JavaScript, VBScript, and PHP
+versions have nothing to build.
+
+For the TI-99/4A, this builds the three versions, then copies them to
+Classic99's DSK2 folder and launches Classic99:
 
 ```powershell
 # PowerShell
+.\scripts\build-ti.ps1
 .\scripts\run-ti.ps1
 
 # TI-99/4A
@@ -78,39 +91,37 @@ RUN
 | N | New game |
 | Q | Quit |
 
-The script requires Python and xdt99 (`xas99.py`, `xbas99.py`, and `xdm99.py`).
+`build-ti.ps1` requires Python and xdt99 (`xas99.py`, `xbas99.py`, and `xdm99.py`).
 It looks for xdt99 in `C:\xdt99` by default; use `-Xdt99Path` if it is
 installed elsewhere. Build artifacts are staged under `build\`:
 
-- Assembly: `timan_a99.img`, `timan_a99.tfi`, and `timan_a99.DSK`
-- BASIC: `timan_bas.tfi` and `timan_bas.DSK`
-- Extended BASIC: `timan_xb.tfi` and `timan_xb.DSK`
+- Assembly: `timan_a99.img`, `timan_a99.tfi`, and `timan_a99.dsk`
+- BASIC: `timan_bas.tfi` and `timan_bas.dsk`
+- Extended BASIC: `timan_xb.tfi` and `timan_xb.dsk`
 
-The `TIMAN_A99`, `TIMAN_BAS`, and `TIMAN_XB` program files are copied to
-`C:\classic99\DSK2\`. Their disk images `timan_a99.DSK`, `timan_bas.DSK`,
-and `timan_xb.DSK` are copied to `C:\classic99\`. Existing
+`run-ti.ps1` copies the `TIMAN_A99`, `TIMAN_BAS`, and `TIMAN_XB` program files to
+`C:\classic99\DSK2\`. Their disk images `timan_a99.dsk`, `timan_bas.dsk`,
+and `timan_xb.dsk` go to `C:\classic99\`. Existing
 unrelated DSK2 files are left untouched. Use `-FiadDirectory` to choose
 another folder for the programs or `-OutputDirectory` for the disk images.
-`-BuildOnly` builds and copies the three versions without starting Classic99;
-`-SkipBuild` reuses the existing staged artifacts.
 
 In Classic99, configure DSK2 as **Files (FIAD)** pointing to
 `C:\classic99\DSK2`.
 The local `conf\classic99.ini` is optional emulator configuration and is not
-needed by TI-Man or its build script. `conf\classic99.ini.example` contains a
+needed by TI-Man or its scripts. `conf\classic99.ini.example` contains a
 portable DSK2 FIAD example; its relative `.\DSK2\` path resolves from
 Classic99's working directory.
 
 ### Windows (C#)
 
 ```powershell
+.\scripts\build-cs.ps1
 .\scripts\run-cs.ps1
 ```
 
-This compiles `src\TI-Man.cs` to `build\timan_cs.exe` and starts it; add
-`-BuildOnly` to skip starting it. It uses the C# compiler that comes with the
-.NET Framework 4.x on Windows, so no SDK, Visual Studio, Python, or emulator is
-needed. On Windows, the arrow keys also move, Esc also quits, any connected
+This compiles `src\timan.cs` to `build\timan_cs.exe` and starts it. It uses
+the C# compiler that comes with the .NET Framework 4.x on Windows, so no SDK,
+Visual Studio, Python, or emulator is needed. On Windows, the arrow keys also move, Esc also quits, any connected
 game controller (D-pad or stick) works, and its first button starts a new game
 after Game Over.
 
@@ -121,20 +132,21 @@ python -m pip install pygame
 .\scripts\run-py.ps1
 ```
 
-`src\TI-Man.py` needs Python 3 and Pygame 2, and runs on Windows, macOS, and
-Linux; outside PowerShell, run `python3 src/TI-Man.py`. It has the same
+`src\timan.py` needs Python 3 and Pygame 2, and runs on Windows, macOS, and
+Linux; outside PowerShell, run `python3 src/timan.py`. It has the same
 controls as the Windows version.
 
 ### Windows (x86-64 assembly)
 
 ```powershell
+.\scripts\build-asm.ps1
 .\scripts\run-asm.ps1
 ```
 
-This assembles `src\TI-Man.asm` with NASM, links it with MinGW-w64 `gcc`
-into `build\timan_asm.exe`, and starts it; add `-BuildOnly` to skip starting
-it. Both tools come with WinLibs (`winget install BrechtSanders.WinLibs.POSIX.UCRT`);
-use `-Nasm` or `-Gcc` if they are not on the `PATH`. It has the same controls as
+This assembles `src\timan.asm` with NASM, links it with MinGW-w64 `gcc`
+into `build\timan_asm.exe`, and starts it. Both tools come with WinLibs
+(`winget install BrechtSanders.WinLibs.POSIX.UCRT`); pass `-Nasm` or `-Gcc` to
+`build-asm.ps1` if they are not on the `PATH`. It has the same controls as
 the Windows version.
 
 ### Web browser (JavaScript)
@@ -143,7 +155,7 @@ the Windows version.
 .\scripts\run-js.ps1
 ```
 
-This opens `src\TI-Man.html` in the default browser; opening that file directly
+This opens `src\timan.html` in the default browser; opening that file directly
 works too, on any system. There is nothing to build or install. Press any key,
 click, or press a controller's first button to start. The controls are the same
 as the Windows version, except that Q (or Esc) ends the game and returns to the
@@ -152,35 +164,36 @@ start screen, because a web page cannot close its own tab.
 ### Java
 
 ```powershell
+.\scripts\build-java.ps1
 .\scripts\run-java.ps1
 ```
 
-This compiles `src\TI-Man.java` with the JDK into `build\timan_java.jar` and
-starts it; add `-BuildOnly` to skip starting it. It needs a JDK, version 11 or
-later, and finds it through `JAVA_HOME` or the `java` on the `PATH`. On any
-system, `java src/TI-Man.java` also runs it straight from the source. The
+This compiles `src\timan.java` with the JDK into `build\timan_java.jar` and
+starts it. Building needs a JDK, version 11 or later, found through `JAVA_HOME`
+or the `java` on the `PATH`. On any system, `java src/timan.java` also runs it straight from the source. The
 controls are the same as the Windows version, without game controller support.
 
 ### Windows (VB.NET)
 
 ```powershell
+.\scripts\build-vbnet.ps1
 .\scripts\run-vbnet.ps1
 ```
 
-This compiles `src\TI-Man-VBNET.vb` into `build\timan_vbnet.exe` with the
-Visual Basic compiler that ships with the .NET Framework 4.x, and starts it; add
-`-BuildOnly` to skip starting it. It has the same controls as the C# version,
-including game controllers.
+This compiles `src\timan-vbnet.vb` into `build\timan_vbnet.exe` with the
+Visual Basic compiler that ships with the .NET Framework 4.x, and starts it.
+It has the same controls as the C# version, including game controllers.
 
 ### Windows (Visual Basic 6)
 
 ```powershell
+.\scripts\build-vb6.ps1
 .\scripts\run-vb6.ps1
 ```
 
-This compiles `src\TI-Man-VB6.vbp` (with its form, `src\TI-Man-VB6.frm`) into
-`build\timan_vb6.exe` and starts it; add `-BuildOnly` to skip starting it. The
-VB6 compiler is not part of Windows, so the script uses the first one it finds:
+This compiles `src\timan-vb6.vbp` (with its form, `src\timan-vb6.frm`) into
+`build\timan_vb6.exe` and starts it. The VB6 compiler is not part of
+Windows, so `build-vb6.ps1` uses the first one it finds:
 
 - Visual Basic 6.0 (`VB6.EXE /make`), from Visual Basic 6.0 or Visual Studio
   6.0, or its path passed with `-Vb6`. Compiler errors are written to
@@ -201,7 +214,7 @@ controls as the C# version, including game controllers.
 .\scripts\run-vbs.ps1
 ```
 
-`src\TI-Man.hta` is an HTML Application: double-click it, or use the script,
+`src\timan.hta` is an HTML Application: double-click it, or use the script,
 and Windows runs it with `mshta.exe`. There is nothing to build or install. It
 has the same controls as the Windows version, without game controller support.
 Microsoft is phasing VBScript out of Windows; while it is still installed (as on
@@ -213,11 +226,11 @@ Windows 11 24H2), this version works.
 .\scripts\run-php.ps1
 ```
 
-`src\TI-Man.php` plays in a terminal window at least 40 columns by 26 rows,
+`src\timan.php` plays in a terminal window at least 40 columns by 26 rows,
 such as Windows Terminal. It needs PHP 8.1 or later. On Windows it uses PHP's
 FFI extension to read keys and play sound, which the script turns on for the
 run; outside the script, run `php -d extension=ffi -d ffi.enable=true
-src/TI-Man.php`. On macOS and Linux, run `php src/TI-Man.php`. It has the same
+src/timan.php`. On macOS and Linux, run `php src/timan.php`. It has the same
 keys as the Windows version.
 
 ## Gameplay
@@ -227,7 +240,7 @@ while allowing ghosts through.
 
 ### [TI BASIC](https://en.wikipedia.org/wiki/TI_BASIC_(TI_99/4A))
 
-`src\TI-Man.bas` is a numbered program using built-in TI BASIC. Each accepted
+`src\timan.bas` is a numbered program using built-in TI BASIC. Each accepted
 move advances all four creatures one turn.
 
 The 22-by-17 maze uses `#` for walls, `.` and `o` for regular and power pellets,
@@ -247,7 +260,7 @@ cleared-maze screen offer N for a new game or Q to quit.
 
 ### [TI Extended BASIC](https://en.wikipedia.org/wiki/TI_BASIC_(TI_99/4A)#Extended_BASIC)
 
-`src\TI-Man.xb` runs in real time on the Extended BASIC cartridge. The player
+`src\timan.xb` runs in real time on the Extended BASIC cartridge. The player
 and ghosts are sprites, so the maze is drawn once and only eaten pellets are
 redrawn. The player keeps moving in its last direction; a turn pressed early
 is remembered and taken at the next opening. Ghosts follow corridors and, at
@@ -263,7 +276,7 @@ High Score; Q quits.
 
 ### [Assembly](https://en.wikipedia.org/wiki/Assembly_language)
 
-`src\TI-Man.a99` runs in real time. Like the Extended BASIC version, the
+`src\timan.a99` runs in real time. Like the Extended BASIC version, the
 player and ghosts are hardware sprites: the player faces its direction of
 travel and opens and closes its mouth as it moves, ghosts have eyes, and
 frightened ghosts show a blue scared face. A READY message shows during the
@@ -287,7 +300,7 @@ temporarily disabled while its DSR file-I/O path is being validated.
 
 ### Windows (C#)
 
-`src\TI-Man.cs` is a Windows Forms port of the assembly version. It uses the
+`src\timan.cs` is a Windows Forms port of the assembly version. It uses the
 same maze, ghost targets, scatter/chase phases, scoring, 8x8 patterns, and
 TMS9918A colours, drawn three screen pixels per TI pixel (scaled up on
 high-DPI displays). The player and ghosts glide smoothly between tiles,
@@ -302,13 +315,13 @@ the High Score, delete the file or set it to `0`.
 
 ### Python (Pygame)
 
-`src\TI-Man.py` is a line-for-line port of the Windows version, with the same
+`src\timan.py` is a line-for-line port of the Windows version, with the same
 rules, graphics, smooth movement, and controls. It shares the Windows version's
 High Score file, on macOS and Linux too.
 
 ### Windows (x86-64 assembly)
 
-`src\TI-Man.asm` is a native Windows port in x86-64 assembly that calls
+`src\timan.asm` is a native Windows port in x86-64 assembly that calls
 the Win32 API directly, with no runtime beyond the C library start-up code. It
 plays like the C# and Python versions. The board is drawn at the TI's own
 resolution, 152 by 200 pixels, into a frame buffer that GDI scales up with
@@ -316,7 +329,7 @@ sharp pixels. The text uses a Windows font. It shares the same High Score file.
 
 ### Web browser (JavaScript)
 
-`src\TI-Man.html` is a single-file browser port with the same
+`src\timan.html` is a single-file browser port with the same
 rules, graphics, smooth movement, and sound as the C# and Python versions. It
 uses no libraries: a canvas for graphics, drawn at TI resolution and scaled up
 with sharp pixels, Web Audio for sound, and the Gamepad API for controllers.
@@ -326,7 +339,7 @@ storage, separately from the other PC versions.
 
 ### Java
 
-`src\TI-Man.java` is a port of the Python version that uses only Java's
+`src\timan.java` is a port of the Python version that uses only Java's
 standard library: Swing for the window and `javax.sound.sampled` for sound. It
 has the same rules, graphics, smooth movement, and sound, and shares the same
 High Score file. Java has no built-in game controller support, so it is played
@@ -334,13 +347,13 @@ with the keyboard only.
 
 ### Windows (VB.NET)
 
-`src\TI-Man-VBNET.vb` is a line-for-line translation of the C# version into
+`src\timan-vbnet.vb` is a line-for-line translation of the C# version into
 VB.NET, with the same graphics, smooth movement, sound, game controller
 support, and High Score file.
 
 ### Windows (Visual Basic 6)
 
-`src\TI-Man-VB6.frm` ports the game to Visual Basic 6 with the Windows API: the
+`src\timan-vb6.frm` ports the game to Visual Basic 6 with the Windows API: the
 maze is kept in an off-screen GDI bitmap and copied to the window each frame with
 `BitBlt`, and the sprites are drawn over it. It has the same rules, graphics,
 smooth movement, sound, and game controller support as the C# version, and
@@ -348,14 +361,14 @@ shares the same High Score file.
 
 ### Windows (VBScript)
 
-`src\TI-Man.hta` is written in VBScript and draws on an HTML canvas. It has the
+`src\timan.hta` is written in VBScript and draws on an HTML canvas. It has the
 same rules, graphics, and smooth movement as the C# version, and shares the
 same High Score file. The window is drawn at 100% scale, so it looks smaller on
 screens with display scaling turned up.
 
 ### PHP (terminal)
 
-`src\TI-Man.php` draws the maze with coloured characters, two per tile, and
+`src\timan.php` draws the maze with coloured characters, two per tile, and
 moves one tile per step like the TI versions. Walls are blue blocks, the player
 is a yellow block whose mouth faces its direction, and ghosts are coloured
 blocks with eyes. It has the same rules and shares the same High Score file.

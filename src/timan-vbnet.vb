@@ -6,7 +6,7 @@
 ' It uses the same 22-by-17 maze, ghost rules, 8x8 patterns, TMS9918A colours
 ' and TMS9919-style sound effects, and glides the player and ghosts between
 ' tiles. Written for the Visual Basic compiler that ships with the .NET
-' Framework 4.x on Windows (see scripts\run-vbnet.ps1).
+' Framework 4.x on Windows (see scripts\build-vbnet.ps1).
 
 Option Strict On
 Option Explicit On

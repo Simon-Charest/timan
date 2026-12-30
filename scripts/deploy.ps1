@@ -9,9 +9,9 @@ param(
     [string]$Message = 'Deploying TI-Man'
 )
 
-# Builds the TMS9900 assembly version (src\TI-Man.a99), commits every local
+# Builds the TI-99/4A versions with build-ti.ps1, commits every local
 # change in the repository (message: -Message) and pushes the current branch to
-# GitHub, then copies the program to the TIPI. A failed build pushes nothing,
+# GitHub, then copies the assembly version to the TIPI. A failed build pushes nothing,
 # and a failed push copies nothing.
 #
 # The TIPI's HOST, PORT, LOGIN_NAME and PASSWORD come from .env, which Git
@@ -25,9 +25,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$source = Join-Path $projectRoot 'src\TI-Man.a99'
 $buildDirectory = Join-Path $projectRoot 'build'
-$image = Join-Path $buildDirectory 'timan_a99.img'
 $tifiles = Join-Path $buildDirectory 'timan_a99.tfi'
 
 foreach ($tool in $Python, 'git', 'scp') {
@@ -35,7 +33,6 @@ foreach ($tool in $Python, 'git', 'scp') {
         throw "$tool was not found."
     }
 }
-New-Item -ItemType Directory -Path $buildDirectory -Force | Out-Null
 
 # --- Read the TIPI connection settings ---
 
@@ -54,14 +51,9 @@ foreach ($name in 'HOST', 'LOGIN_NAME') {
 $port = if ($settings['PORT']) { $settings['PORT'] } else { '22' }
 $server = "$($settings['LOGIN_NAME'])@$($settings['HOST'])"
 
-# --- Build: E/A option 5 image, then the TIFILES format that TIPI reads ---
+# --- Build ---
 
-& $Python (Join-Path $Xdt99Path 'xas99.py') -R -i $source -I (Join-Path $Xdt99Path 'lib') -o $image
-if ($LASTEXITCODE -ne 0) { throw "Assembly failed with exit code $LASTEXITCODE." }
-
-& $Python (Join-Path $Xdt99Path 'xdm99.py') -T $image -t -f PROGRAM -n TIMAN_A99 -o $tifiles
-if ($LASTEXITCODE -ne 0) { throw "TIFILES conversion failed with exit code $LASTEXITCODE." }
-Write-Host "Built $tifiles"
+& (Join-Path $PSScriptRoot 'build-ti.ps1') -Xdt99Path $Xdt99Path -Python $Python
 
 # --- Push to GitHub ---
 

@@ -35,7 +35,7 @@ Attribute VB_Exposed = False
 ' as the other versions, and glides the player and ghosts between tiles. The
 ' maze is kept in an off-screen GDI bitmap and copied to the form with BitBlt
 ' each frame; sound is a two-voice square-wave synthesizer fed to winmm's waveOut
-' from the frame timer. Build with scripts\run-vb6.ps1 (needs VB6.EXE).
+' from the frame timer. Build with scripts\build-vb6.ps1 (needs VB6.EXE).
 '
 ' Keys: W A S D or arrow keys move, N new game, Q or Esc quit.
 

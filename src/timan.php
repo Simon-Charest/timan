@@ -8,7 +8,7 @@
 // rules, scoring and sound effects as the other versions, moving one tile per
 // step like the TI versions.
 //
-// Run:  php src/TI-Man.php   (on Windows: scripts\run-php.ps1, which enables FFI)
+// Run:  php src/timan.php   (on Windows: scripts\run-php.ps1, which enables FFI)
 // Keys: W A S D or arrow keys move, N new game, Q or Esc quit.
 //
 // Windows needs PHP's FFI extension to read keys without Enter and to play
@@ -124,7 +124,7 @@ final class Keyboard
         if (PHP_OS_FAMILY === 'Windows') {
             if (!class_exists('FFI')) {
                 fwrite(STDERR, "TI-Man needs PHP's FFI extension on Windows.\n"
-                    . "Run it with: php -d extension=ffi -d ffi.enable=true src/TI-Man.php\n");
+                    . "Run it with: php -d extension=ffi -d ffi.enable=true src/timan.php\n");
                 exit(1);
             }
             $this->crt = FFI::cdef('int _kbhit(void); int _getch(void);', 'msvcrt.dll');

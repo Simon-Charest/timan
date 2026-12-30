@@ -7,7 +7,7 @@
 // other versions, and glides the player and ghosts between tiles. Only the
 // standard library: Swing for the window, javax.sound.sampled for sound.
 //
-// Build: scripts\run-java.ps1   (or run directly: java src/TI-Man.java)
+// Build: scripts\build-java.ps1   (or run directly: java src/timan.java)
 // Keys:  W A S D or arrow keys move, N new game, Q or Esc quit.
 
 import java.awt.Color;
@@ -772,7 +772,7 @@ final class TIMan extends JPanel {
         }
         Path here = Paths.get("").toAbsolutePath();
         for (Path p = here; p != null; p = p.getParent()) {
-            if (Files.exists(p.resolve("src").resolve("TI-Man.java"))) {
+            if (Files.exists(p.resolve("src").resolve("timan.java"))) {
                 return p;
             }
         }

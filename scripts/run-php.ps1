@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$source = Join-Path $projectRoot 'src\TI-Man.php'
+$source = Join-Path $projectRoot 'src\timan.php'
 
 if (-not (Get-Command $Php -ErrorAction SilentlyContinue)) {
     throw "PHP was not found. Install PHP 8.1 or later, or pass its path with -Php."

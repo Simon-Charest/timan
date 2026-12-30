@@ -10,7 +10,7 @@
 ; The board is drawn at the TI's own resolution into a 152x200 pixel buffer
 ; that GDI scales up; text uses a GDI font. Sound is a two-voice square-wave
 ; synthesizer fed to waveOut from the main loop, and the joystick is read
-; through winmm. Build with scripts\run-asm.ps1 (NASM and MinGW gcc).
+; through winmm. Build with scripts\build-asm.ps1 (NASM and MinGW gcc).
 
 bits 64
 default rel
@@ -175,7 +175,7 @@ GCOL        dd 0xFF7978, 0xC95BBA, 0x42EBF5, 0xD4C154
 GCORNER     dd 0, 16, 0, 0, 21, 16, 21, 0
 
 ; Sound effects: priority, then (divider, ticks) pairs ending with 0xFFFF.
-; Frequency = 111861 / divider; divider 0 is a rest. Same tables as TI-Man.a99.
+; Frequency = 111861 / divider; divider 0 is a rest. Same tables as timan.a99.
 sChomp1     dd 1, 215, 2, 256, 2, 304, 2, 362, 2, 430, 2, 0xFFFF
 sChomp2     dd 1, 430, 2, 362, 2, 304, 2, 256, 2, 215, 2, 0xFFFF
 sPower      dd 2, 285, 6, 214, 6, 170, 6, 143, 6, 107, 10, 0xFFFF
