@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $source = Join-Path $projectRoot 'src\TI-Man-VBNET.vb'
 $buildDirectory = Join-Path $projectRoot 'build'
-$output = Join-Path $buildDirectory 'TI-MAN_VBNET.exe'
+$output = Join-Path $buildDirectory 'timan_vbnet.exe'
 
 $vbc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\vbc.exe'
 if (-not (Test-Path -LiteralPath $vbc -PathType Leaf)) {

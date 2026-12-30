@@ -13,7 +13,7 @@ param(
 # twinBASIC's source format, imported into a .twinproj and built as a 32-bit
 # program. Pass -Vb6 or -TwinBasic with the path of VB6.EXE or twinBASIC.exe
 # if they are not in their usual folders. Either way the result is
-# build\TI-MAN_VB6.exe.
+# build\timan_vb6.exe.
 
 $ErrorActionPreference = 'Stop'
 
@@ -21,8 +21,8 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $projectRoot 'src\TI-Man-VB6.vbp'
 $form = Join-Path $projectRoot 'src\TI-Man-VB6.frm'
 $buildDirectory = Join-Path $projectRoot 'build'
-$output = Join-Path $buildDirectory 'TI-MAN_VB6.exe'
-$log = Join-Path $buildDirectory 'TI-MAN_VB6.log'
+$output = Join-Path $buildDirectory 'timan_vb6.exe'
+$log = Join-Path $buildDirectory 'timan_vb6.log'
 
 function Find-Tool([string]$given, [string[]]$candidates) {
     if ($given) {
@@ -57,8 +57,8 @@ function Build-WithTwinBasic([string]$ide) {
     }
     $work = Join-Path $buildDirectory 'twinbasic'
     $sources = Join-Path $work 'source'
-    $twinproj = Join-Path $work 'TI-Man-VB6.twinproj'
-    $built = Join-Path $work 'Build\TI-MAN_VB6.exe'
+    $twinproj = Join-Path $work 'timan_vb6.twinproj'
+    $built = Join-Path $work 'Build\timan_vb6.exe'
     if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }
     New-Item -ItemType Directory -Path (Join-Path $sources 'Sources') -Force | Out-Null
 
@@ -101,7 +101,7 @@ function Build-WithTwinBasic([string]$ide) {
     $settings = [ordered]@{
         'configuration.inherits' = 'Defaults'
         'project.appTitle' = 'TI-Man'
-        'project.buildPath' = '${SourcePath}\Build\TI-MAN_VB6.exe'
+        'project.buildPath' = '${SourcePath}\Build\timan_vb6.exe'
         'project.buildType' = 'Standard EXE'
         'project.description' = 'TI-Man: an original maze-chase game'
         'project.exportPathIsV2' = $true

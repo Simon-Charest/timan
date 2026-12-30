@@ -28,27 +28,27 @@ $fiadDirectoryPath = [System.IO.Path]::GetFullPath($FiadDirectory)
 $programs = @(
     @{
         Mode            = 'Assembly'
-        Name            = 'TI-MAN_A99'
+        Name            = 'TIMAN_A99'
         Source          = Join-Path $projectRoot 'src\TI-Man.a99'
-        BuildImage      = Join-Path $buildDirectory 'TI-MAN_A99.img'
-        BuildDiskImage  = Join-Path $buildDirectory 'TI-MAN_A99.DSK'
-        BuildFiadProgram = Join-Path $buildDirectory 'TI-MAN_A99.tfi'
+        BuildImage      = Join-Path $buildDirectory 'timan_a99.img'
+        BuildDiskImage  = Join-Path $buildDirectory 'timan_a99.DSK'
+        BuildFiadProgram = Join-Path $buildDirectory 'timan_a99.tfi'
     },
     @{
         Mode            = 'BASIC'
-        Name            = 'TI-MAN_BAS'
+        Name            = 'TIMAN_BAS'
         Source          = Join-Path $projectRoot 'src\TI-Man.bas'
         BuildImage      = $null
-        BuildDiskImage  = Join-Path $buildDirectory 'TI-MAN_BAS.DSK'
-        BuildFiadProgram = Join-Path $buildDirectory 'TI-MAN_BAS.tfi'
+        BuildDiskImage  = Join-Path $buildDirectory 'timan_bas.DSK'
+        BuildFiadProgram = Join-Path $buildDirectory 'timan_bas.tfi'
     },
     @{
         Mode            = 'Extended BASIC'
-        Name            = 'TI-MAN_XB'
+        Name            = 'TIMAN_XB'
         Source          = Join-Path $projectRoot 'src\TI-Man.xb'
         BuildImage      = $null
-        BuildDiskImage  = Join-Path $buildDirectory 'TI-MAN_XB.DSK'
-        BuildFiadProgram = Join-Path $buildDirectory 'TI-MAN_XB.tfi'
+        BuildDiskImage  = Join-Path $buildDirectory 'timan_xb.DSK'
+        BuildFiadProgram = Join-Path $buildDirectory 'timan_xb.tfi'
     }
 )
 
@@ -63,7 +63,7 @@ foreach ($program in $programs) {
         throw "Program path is not a file: $fiadProgramPath"
     }
 
-    $outputDiskImage = Join-Path $outputDirectoryPath ($program.Name + '.DSK')
+    $outputDiskImage = Join-Path $outputDirectoryPath ($program.Name.ToLowerInvariant() + '.DSK')
     if ((Test-Path -LiteralPath $outputDiskImage) -and
         -not (Test-Path -LiteralPath $outputDiskImage -PathType Leaf)) {
         throw "Output disk image path is not a file: $outputDiskImage"
@@ -132,7 +132,7 @@ function Invoke-Xdt99 {
 }
 
 if (-not $SkipBuild) {
-    $temporaryDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ("ti-man-build-" + [guid]::NewGuid().ToString('N'))
+    $temporaryDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ("timan-build-" + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $temporaryDirectory | Out-Null
     try {
         foreach ($program in $programs) {
@@ -216,7 +216,7 @@ foreach ($program in $programs) {
     $fiadProgramPath = Join-Path $fiadDirectoryPath $program.Name
     Copy-Item -LiteralPath $program.BuildFiadProgram -Destination $fiadProgramPath -Force
 
-    $outputDiskImage = Join-Path $outputDirectoryPath ($program.Name + '.DSK')
+    $outputDiskImage = Join-Path $outputDirectoryPath ($program.Name.ToLowerInvariant() + '.DSK')
     if ($outputDiskImage -ine [System.IO.Path]::GetFullPath($program.BuildDiskImage)) {
         Copy-Item -LiteralPath $program.BuildDiskImage -Destination $outputDiskImage -Force
     }

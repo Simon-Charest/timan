@@ -12,7 +12,7 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $source = Join-Path $projectRoot 'src\TI-Man.java'
 $buildDirectory = Join-Path $projectRoot 'build'
 $classes = Join-Path $buildDirectory 'java-classes'
-$output = Join-Path $buildDirectory 'TI-MAN_JAVA.jar'
+$output = Join-Path $buildDirectory 'timan_java.jar'
 
 # Find the JDK: JAVA_HOME first, then the java.home of the java on the PATH.
 $javaHome = $env:JAVA_HOME

@@ -796,7 +796,7 @@ Sub InitSound()
     Err.Clear
     Exit Sub
   End If
-  soundFolder = fso.GetSpecialFolder(2) & "\TI-Man-sounds"
+  soundFolder = fso.GetSpecialFolder(2) & "\timan-sounds"
   If Not fso.FolderExists(soundFolder) Then fso.CreateFolder soundFolder
   fxPlayer.settings.autoStart = True
   sirenPlayer.settings.autoStart = True

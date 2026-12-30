@@ -52,21 +52,21 @@ copies them to Classic99's DSK2 folder, and launches Classic99:
 # Press any key to begin
 # 2 for Editor/Assembler
 # 5 Run program file
-DSK2.TI-MAN_A99
+DSK2.TIMAN_A99
 
 # TI Extended BASIC
 # Cartridge -> Apps -> Extended BASIC
 # Options -> CPU Throttling -> System Maximum
 # Press any key to begin
 # 2 for TI Extended BASIC
-OLD DSK2.TI-MAN_XB
+OLD DSK2.TIMAN_XB
 RUN
 
 # TI BASIC
 # Options -> CPU Throttling -> System Maximum
 # Press any key to begin
 # 1 for TI BASIC
-OLD DSK2.TI-MAN_BAS
+OLD DSK2.TIMAN_BAS
 RUN
 ```
 
@@ -82,14 +82,13 @@ The script requires Python and xdt99 (`xas99.py`, `xbas99.py`, and `xdm99.py`).
 It looks for xdt99 in `C:\xdt99` by default; use `-Xdt99Path` if it is
 installed elsewhere. Build artifacts are staged under `build\`:
 
-- Assembly: `TI-MAN_A99.img`, `TI-MAN_A99.tfi`, and `TI-MAN_A99.DSK`
-- BASIC: `TI-MAN_BAS.tfi` and `TI-MAN_BAS.DSK`
-- Extended BASIC: `TI-MAN_XB.tfi` and `TI-MAN_XB.DSK`
+- Assembly: `timan_a99.img`, `timan_a99.tfi`, and `timan_a99.DSK`
+- BASIC: `timan_bas.tfi` and `timan_bas.DSK`
+- Extended BASIC: `timan_xb.tfi` and `timan_xb.DSK`
 
-The `TI-MAN_A99`, `TI-MAN_BAS`, and `TI-MAN_XB` program files are copied to
-`C:\classic99\DSK2\`. Their disk images `TI-MAN_A99.DSK`, `TI-MAN_BAS.DSK`,
-and `TI-MAN_XB.DSK` are copied to
-`C:\classic99\`. Existing
+The `TIMAN_A99`, `TIMAN_BAS`, and `TIMAN_XB` program files are copied to
+`C:\classic99\DSK2\`. Their disk images `timan_a99.DSK`, `timan_bas.DSK`,
+and `timan_xb.DSK` are copied to `C:\classic99\`. Existing
 unrelated DSK2 files are left untouched. Use `-FiadDirectory` to choose
 another folder for the programs or `-OutputDirectory` for the disk images.
 `-BuildOnly` builds and copies the three versions without starting Classic99;
@@ -108,7 +107,7 @@ Classic99's working directory.
 .\scripts\run-cs.ps1
 ```
 
-This compiles `src\TI-Man.cs` to `build\TI-MAN_CS.exe` and starts it; add
+This compiles `src\TI-Man.cs` to `build\timan_cs.exe` and starts it; add
 `-BuildOnly` to skip starting it. It uses the C# compiler that comes with the
 .NET Framework 4.x on Windows, so no SDK, Visual Studio, Python, or emulator is
 needed. On Windows, the arrow keys also move, Esc also quits, any connected
@@ -133,7 +132,7 @@ controls as the Windows version.
 ```
 
 This assembles `src\TI-Man.asm` with NASM, links it with MinGW-w64 `gcc`
-into `build\TI-MAN_ASM.exe`, and starts it; add `-BuildOnly` to skip starting
+into `build\timan_asm.exe`, and starts it; add `-BuildOnly` to skip starting
 it. Both tools come with WinLibs (`winget install BrechtSanders.WinLibs.POSIX.UCRT`);
 use `-Nasm` or `-Gcc` if they are not on the `PATH`. It has the same controls as
 the Windows version.
@@ -156,7 +155,7 @@ start screen, because a web page cannot close its own tab.
 .\scripts\run-java.ps1
 ```
 
-This compiles `src\TI-Man.java` with the JDK into `build\TI-MAN_JAVA.jar` and
+This compiles `src\TI-Man.java` with the JDK into `build\timan_java.jar` and
 starts it; add `-BuildOnly` to skip starting it. It needs a JDK, version 11 or
 later, and finds it through `JAVA_HOME` or the `java` on the `PATH`. On any
 system, `java src/TI-Man.java` also runs it straight from the source. The
@@ -168,7 +167,7 @@ controls are the same as the Windows version, without game controller support.
 .\scripts\run-vbnet.ps1
 ```
 
-This compiles `src\TI-Man-VBNET.vb` into `build\TI-MAN_VBNET.exe` with the
+This compiles `src\TI-Man-VBNET.vb` into `build\timan_vbnet.exe` with the
 Visual Basic compiler that ships with the .NET Framework 4.x, and starts it; add
 `-BuildOnly` to skip starting it. It has the same controls as the C# version,
 including game controllers.
@@ -180,12 +179,12 @@ including game controllers.
 ```
 
 This compiles `src\TI-Man-VB6.vbp` (with its form, `src\TI-Man-VB6.frm`) into
-`build\TI-MAN_VB6.exe` and starts it; add `-BuildOnly` to skip starting it. The
+`build\timan_vb6.exe` and starts it; add `-BuildOnly` to skip starting it. The
 VB6 compiler is not part of Windows, so the script uses the first one it finds:
 
 - Visual Basic 6.0 (`VB6.EXE /make`), from Visual Basic 6.0 or Visual Studio
   6.0, or its path passed with `-Vb6`. Compiler errors are written to
-  `build\TI-MAN_VB6.log`.
+  `build\timan_vb6.log`.
 - [twinBASIC](https://twinbasic.com/), a VB6-compatible compiler, installed in
   `%LOCALAPPDATA%\Programs\twinBASIC`, or the path of `twinBASIC.exe` passed with
   `-TwinBasic`.
@@ -408,7 +407,7 @@ TI BASIC keeps the program and its variables in the 16 KB of video memory, and
 a disk controller reserves part of it for file buffers. To leave room, the maze
 is stored as 22 strings of digits rather than a numeric array. If
 `MEMORY FULL` still appears, free two file buffers before loading:
-`CALL FILES(1)`, then `NEW`, then `OLD DSK2.TI-MAN_BAS`.
+`CALL FILES(1)`, then `NEW`, then `OLD DSK2.TIMAN_BAS`.
 
 Extended BASIC needs the Extended BASIC cartridge and uses its sprites,
 multi-statement lines, `IF THEN ELSE`, `DISPLAY AT`, and logical
@@ -477,7 +476,7 @@ physical TI-99/4A.
 - [PHP](https://www.php.net/)
 - [PowerShell](https://learn.microsoft.com/en-us/powershell/)
 - [Classic99](https://harmlesslion.com/software/classic99/)
-- [GitHub](https://github.com/Simon-Charest/ti-man)
+- [GitHub](https://github.com/Simon-Charest/timan)
 
 ## Acknowledgments
 
