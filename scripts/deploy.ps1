@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
     [string]$EnvFile = (Join-Path (Split-Path -Parent $PSScriptRoot) '.env'),
-    [string]$RemotePath = '/home/tipi/tipi_disk/GAMES/TIMAN',
+    [string]$RemotePath = '/home/tipi/tipi_disk/GAMES/ASM/TIMAN',
     [string]$Xdt99Path = 'C:\xdt99',
     [string]$Python = 'python',
     [string]$Message = 'Deploying TI-Man'
@@ -19,7 +19,7 @@ param(
 # (22), and so may PASSWORD, in which case scp uses an SSH key or asks for it.
 # The TIPI's host key must already be known: connect once with ssh to accept it.
 # /home/tipi/tipi_disk is what the TI-99/4A sees as TIPI., so the game is
-# TIPI.GAMES.TIMAN there (Editor/Assembler option 5). If TIMAN is a folder
+# TIPI.GAMES.ASM.TIMAN there (Editor/Assembler option 5). If TIMAN is a folder
 # on the TIPI, the program goes into it as TIMAN_A99.
 
 $ErrorActionPreference = 'Stop'
